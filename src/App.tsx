@@ -25,7 +25,7 @@ function transactionLabel(type: TransactionType) {
 function BrandLogo({ footer = false }: { footer?: boolean }) {
   const [failed, setFailed] = useState(false)
   return <a className={`market-brand ${footer ? 'footer-brand' : ''}`} href="#home" aria-label="Special Mahableshwar Chana home">
-    {!failed ? <img className="market-logo-image" src="/images/logo.png" alt="Special Mahableshwar Chana — Chana, Peanuts, Namkeen" onError={() => setFailed(true)} /> : <><span className="market-brand-seal"><span>SM</span><i>✳</i></span><span><b>special</b><strong>mahableshwar<br />chana</strong></span></>}
+    {!failed ? <img className="market-logo-image" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Special Mahableshwar Chana — Chana, Peanuts, Namkeen" onError={() => setFailed(true)} /> : <><span className="market-brand-seal"><span>SM</span><i>✳</i></span><span><b>special</b><strong>mahableshwar<br />chana</strong></span></>}
   </a>
 }
 
@@ -117,7 +117,7 @@ function PasswordRecoveryPage({ onBack }: { onBack: () => void }) {
     setSubmitting(true)
     setError('')
     try {
-      const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/` })
+      const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}` })
       if (recoveryError) { setError(recoveryError.message); return }
       setSent(true)
     } catch (recoveryError) {
@@ -395,11 +395,11 @@ function LandingPage({ onOpenInventory }: { onOpenInventory: () => void }) {
               <clipPath id="chana-ridge-middle"><path d="M0 384 C82 346 135 360 207 326 C284 289 334 355 404 355 C482 354 524 304 594 325 C664 345 701 388 760 356 L760 590 L0 590 Z" /></clipPath>
               <clipPath id="chana-ridge-front"><path d="M0 460 C83 420 150 451 227 414 C309 375 353 437 430 427 C512 416 564 375 630 402 C684 424 717 458 760 431 L760 590 L0 590 Z" /></clipPath>
             </defs>
-            <image href="/images/WhatsApp%20Image%202026-12-25%20at%205.05.25%20PM.jpeg" x="0" y="0" width="760" height="590" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-back)" />
+            <image href={`${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-12-25%20at%205.05.25%20PM.jpeg`} x="0" y="0" width="760" height="590" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-back)" />
             <path d="M0 319 C76 290 101 207 185 211 C264 215 276 298 356 282 C439 266 457 195 531 211 C621 232 658 297 760 247" fill="none" stroke="#f3d9a2" strokeWidth="5" opacity=".85" />
-            <image href="/images/WhatsApp%20Image%202026-12-25%20at%205.06.30%20PM.jpeg" x="0" y="15" width="760" height="590" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-middle)" />
+            <image href={`${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-12-25%20at%205.06.30%20PM.jpeg`} x="0" y="15" width="760" height="590" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-middle)" />
             <path d="M0 384 C82 346 135 360 207 326 C284 289 334 355 404 355 C482 354 524 304 594 325 C664 345 701 388 760 356" fill="none" stroke="#f2d394" strokeWidth="5" opacity=".88" />
-            <image href="/images/WhatsApp%20Image%202026-12-25%20at%205.06.32%20PM.jpeg" x="0" y="-12" width="760" height="620" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-front)" />
+            <image href={`${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-12-25%20at%205.06.32%20PM.jpeg`} x="0" y="-12" width="760" height="620" preserveAspectRatio="xMidYMid slice" clipPath="url(#chana-ridge-front)" />
             <path d="M0 460 C83 420 150 451 227 414 C309 375 353 437 430 427 C512 416 564 375 630 402 C684 424 717 458 760 431" fill="none" stroke="#f8e6bf" strokeWidth="6" opacity=".9" />
             <g fill="#f8e6bf" opacity=".88"><circle cx="100" cy="388" r="4"/><circle cx="116" cy="381" r="2.5"/><circle cx="641" cy="354" r="4"/><circle cx="658" cy="361" r="2.5"/><circle cx="283" cy="478" r="3"/><circle cx="302" cy="470" r="2"/></g>
           </svg>
@@ -412,7 +412,7 @@ function LandingPage({ onOpenInventory }: { onOpenInventory: () => void }) {
       <section className="snack-section" id="snacks"><div className="section-heading"><div><span className="market-kicker"><i /> YOUR SNACK-TIME LINE-UP</span><h2>Small bites.<br /><em>Big main-character energy.</em></h2></div><p>For the commute, the catch-up, the “just one more” and everything delicious in between.</p></div>
         <div className="snack-grid">{items.map((item) => {
           const image = item.name === 'Salted Chana' ? 'spiced-chana.jpg' : item.name === 'Peri-Peri Chana' ? 'chana-peanuts-hero.jpg' : item.name === 'Salted Peanuts' ? 'salted-peanuts.jpg' : 'masala-namkeen.jpg'
-          return <article className={`snack-card ${item.tone}`} key={item.name}><div className="snack-art"><span className="snack-number">{item.number} / 04</span><span className="snack-spark">✳</span><img className="snack-photo" src={`/images/${image}`} alt={item.name} onLoad={(event) => event.currentTarget.parentElement?.classList.add('has-photo')} onError={(event) => { event.currentTarget.style.display = 'none' }} /><div className="snack-pack"><div className="pack-top"><span>SMC</span><i>✳</i></div><div className="pack-name">SPECIAL<br /><b>MAHABLESHWAR</b></div><span className="pack-ingredient">{item.name.includes('Peanuts') ? 'PEANUTS' : 'ROASTED CHANA'}</span><div className="pack-bowl"><span>{item.mark}</span><i /><i /><i /><i /><i /></div><div className="pack-bottom"><span>{item.name.startsWith('Peri') ? 'A FIERY LITTLE TWIST' : 'A HILL-SIDE CLASSIC'}</span><b>CRUNCH<br />HAPPY.</b></div></div><span className="snack-tag">{item.tag}</span></div><div className="snack-info"><div><h3>{item.name}</h3><p>{item.flavor}</p></div><span className="snack-arrow">↗</span></div></article>
+          return <article className={`snack-card ${item.tone}`} key={item.name}><div className="snack-art"><span className="snack-number">{item.number} / 04</span><span className="snack-spark">✳</span><img className="snack-photo" src={`${import.meta.env.BASE_URL}images/${image}`} alt={item.name} onLoad={(event) => event.currentTarget.parentElement?.classList.add('has-photo')} onError={(event) => { event.currentTarget.style.display = 'none' }} /><div className="snack-pack"><div className="pack-top"><span>SMC</span><i>✳</i></div><div className="pack-name">SPECIAL<br /><b>MAHABLESHWAR</b></div><span className="pack-ingredient">{item.name.includes('Peanuts') ? 'PEANUTS' : 'ROASTED CHANA'}</span><div className="pack-bowl"><span>{item.mark}</span><i /><i /><i /><i /><i /></div><div className="pack-bottom"><span>{item.name.startsWith('Peri') ? 'A FIERY LITTLE TWIST' : 'A HILL-SIDE CLASSIC'}</span><b>CRUNCH<br />HAPPY.</b></div></div><span className="snack-tag">{item.tag}</span></div><div className="snack-info"><div><h3>{item.name}</h3><p>{item.flavor}</p></div><span className="snack-arrow">↗</span></div></article>
         })}</div>
         <div className="snack-footnote"><span><i>✳</i> FOUR WAYS TO FIND YOUR FAVOURITE</span><span>GOOD THINGS COME IN CRUNCHY PACKAGES.</span></div>
       </section>
